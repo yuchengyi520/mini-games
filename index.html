@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每天一局 · 每日上新经典休闲小游戏，即开即玩</title>
+  <meta name="description" content="每天一局是一个每日更新的在线小游戏合集，收录贪吃蛇、2048、记忆翻牌等经典休闲 HTML5 小游戏。无需登录、无需下载，手机和电脑打开浏览器就能玩，每天上新一款。" />
+  <meta name="keywords" content="小游戏,在线小游戏,HTML5小游戏,贪吃蛇,2048,记忆翻牌,摸鱼游戏,休闲游戏,每天一局" />
+  <meta name="theme-color" content="#13201b" />
+  <link rel="canonical" href="https://yuchengyi520.github.io/mini-games/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="每天一局" />
+  <meta property="og:title" content="每天一局 · 每日上新经典休闲小游戏" />
+  <meta property="og:description" content="贪吃蛇、2048、记忆翻牌等经典休闲小游戏，即开即玩，无需登录，每天上新一款。" />
+  <meta property="og:url" content="https://yuchengyi520.github.io/mini-games/" />
+  <meta property="og:image" content="https://yuchengyi520.github.io/mini-games/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="每天一局 · 每日上新经典休闲小游戏" />
+  <meta name="twitter:description" content="贪吃蛇、2048、记忆翻牌等经典休闲小游戏，即开即玩，每天上新一款。" />
+  <meta name="twitter:image" content="https://yuchengyi520.github.io/mini-games/og-cover.png" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="sitemap" type="application/xml" href="sitemap.xml" />
+  <link rel="stylesheet" href="site.css" />
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "每天一局",
+    "alternateName": "Daily Mini Games",
+    "url": "https://yuchengyi520.github.io/mini-games/",
+    "description": "每日更新的在线小游戏合集，收录贪吃蛇、2048、记忆翻牌等经典休闲 HTML5 小游戏，即开即玩。",
+    "inLanguage": "zh-CN",
+    "publisher": {
+      "@type": "Person",
+      "name": "俞成一",
+      "url": "https://yuchengyi520.github.io/"
+    },
+    "hasPart": [
+      {
+        "@type": "VideoGame",
+        "name": "贪吃蛇",
+        "url": "https://yuchengyi520.github.io/mini-games/snake/",
+        "genre": "街机 / 休闲",
+        "applicationCategory": "Game",
+        "operatingSystem": "Web Browser",
+        "isAccessibleForFree": true
+      },
+      {
+        "@type": "VideoGame",
+        "name": "2048",
+        "url": "https://yuchengyi520.github.io/mini-games/2048/",
+        "genre": "益智 / 数字",
+        "applicationCategory": "Game",
+        "operatingSystem": "Web Browser",
+        "isAccessibleForFree": true
+      },
+      {
+        "@type": "VideoGame",
+        "name": "记忆翻牌",
+        "url": "https://yuchengyi520.github.io/mini-games/memory/",
+        "genre": "记忆 / 休闲",
+        "applicationCategory": "Game",
+        "operatingSystem": "Web Browser",
+        "isAccessibleForFree": true
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./" aria-label="每天一局 · 首页">
+        <span class="brand-seal" aria-hidden="true">游</span>
+        <span class="brand-text">
+          <span class="brand-name">每天一局</span>
+          <span class="brand-sub">DAILY MINI GAMES</span>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="主导航">
+        <a href="#today" class="nav-hide-m">今日上新</a>
+        <a href="#games">全部游戏</a>
+        <a href="#why" class="nav-hide-m">为什么</a>
+        <a href="https://yuchengyi520.github.io/" class="nav-out" rel="me">作者主页</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Daily Mini Games · 每日更新</p>
+        <h1>每天一款，<br /><em>即开即玩</em>的小游戏。</h1>
+        <p class="hero-sub">收录贪吃蛇、2048、记忆翻牌等经典休闲小游戏。无需登录、无需下载，手机和电脑打开浏览器就能玩；每天上新一款，收藏本站不迷路。</p>
+        <div class="hero-actions">
+          <a class="btn btn-accent" href="#today">看今日上新 <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-ghost" href="#games">浏览全部游戏</a>
+        </div>
+        <p class="hero-meta">
+          <span id="day-count">连续更新第 1 天</span>
+          <span><b id="game-count">3</b> 款游戏可选</span>
+          <span>手机触控友好</span>
+        </p>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-card art-snake">
+          <svg viewBox="0 0 320 180" role="presentation">
+            <defs>
+              <pattern id="gridHero" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M20 0H0V20" fill="none" stroke="rgba(255,255,255,.06)" />
+              </pattern>
+              <linearGradient id="snakeHero" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#2f8c74" />
+                <stop offset="1" stop-color="#7dd7b9" />
+              </linearGradient>
+            </defs>
+            <rect width="320" height="180" fill="#13201b" />
+            <rect width="320" height="180" fill="url(#gridHero)" />
+            <path d="M44 136 H112 V60 H228 V106" fill="none" stroke="url(#snakeHero)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="228" cy="106" r="12" fill="#a5ecd6" />
+            <circle cx="223" cy="102" r="2" fill="#13201b" />
+            <circle cx="233" cy="102" r="2" fill="#13201b" />
+            <circle cx="276" cy="56" r="10" fill="#e4603a" />
+            <circle cx="272" cy="52" r="3" fill="#ffb69e" />
+          </svg>
+        </div>
+        <div class="art-card art-2048">
+          <div class="mini-grid" aria-hidden="true">
+            <div class="mini-tile t2">2</div>
+            <div class="mini-tile t8">8</div>
+            <div class="mini-tile t32">32</div>
+            <div class="mini-tile t128">128</div>
+          </div>
+        </div>
+        <div class="art-card art-memory">
+          <div class="mini-cards" aria-hidden="true">
+            <div class="mini-card">?</div>
+            <div class="mini-card face">🍓</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 今日上新 -->
+    <section class="wrap section" id="today" aria-labelledby="today-title">
+      <header class="sec-head">
+        <h2 id="today-title">今日上新</h2>
+        <span class="sec-tag">TODAY'S PICK</span>
+      </header>
+
+      <!-- FEATURED:START -->
+      <article class="featured">
+        <div class="featured-copy">
+          <p class="featured-badge">今日上新 · <span id="today-date">2026.12.26</span></p>
+          <h3>贪吃蛇</h3>
+          <p class="featured-desc">经典街机回来了。控制小蛇吃掉果实不断变长，速度会越来越快——别撞墙，也别咬到自己。支持方向键、WASD、滑动和屏幕方向键。</p>
+          <p class="featured-tags">
+            <span>街机</span><span>反应</span><span>单机</span><span>本地最高分</span>
+          </p>
+          <div class="featured-actions">
+            <a class="btn btn-accent" href="snake/">立即开玩 <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost-light" href="#games">全部游戏</a>
+          </div>
+        </div>
+        <div class="featured-art" aria-hidden="true">
+          <svg viewBox="0 0 480 270" role="presentation">
+            <defs>
+              <pattern id="gridFeat" width="30" height="30" patternUnits="userSpaceOnUse">
+                <path d="M30 0H0V30" fill="none" stroke="rgba(255,255,255,.06)" />
+              </pattern>
+              <linearGradient id="snakeFeat" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#2f8c74" />
+                <stop offset="1" stop-color="#7dd7b9" />
+              </linearGradient>
+            </defs>
+            <rect width="480" height="270" fill="#101a16" />
+            <rect width="480" height="270" fill="url(#gridFeat)" />
+            <path d="M66 204 H168 V90 H342 V159" fill="none" stroke="url(#snakeFeat)" stroke-width="27" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="342" cy="159" r="18" fill="#a5ecd6" />
+            <circle cx="334" cy="153" r="3" fill="#13201b" />
+            <circle cx="350" cy="153" r="3" fill="#13201b" />
+            <circle cx="414" cy="84" r="15" fill="#e4603a" />
+            <circle cx="408" cy="78" r="4.5" fill="#ffb69e" />
+          </svg>
+        </div>
+      </article>
+      <!-- FEATURED:END -->
+    </section>
+
+    <!-- 全部游戏 -->
+    <section class="wrap section" id="games" aria-labelledby="games-title">
+      <header class="sec-head">
+        <h2 id="games-title">全部游戏</h2>
+        <span class="sec-tag">ALL GAMES</span>
+      </header>
+
+      <!-- GAMES:START -->
+      <div class="games-grid">
+        <a class="game-card" href="snake/">
+          <div class="card-thumb">
+            <span class="card-badge is-new">今日上新</span>
+            <svg viewBox="0 0 320 180" role="img" aria-label="贪吃蛇游戏画面">
+              <defs>
+                <pattern id="gridCard1" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M20 0H0V20" fill="none" stroke="rgba(255,255,255,.06)" />
+                </pattern>
+                <linearGradient id="snakeCard1" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0" stop-color="#2f8c74" />
+                  <stop offset="1" stop-color="#7dd7b9" />
+                </linearGradient>
+              </defs>
+              <rect width="320" height="180" fill="#13201b" />
+              <rect width="320" height="180" fill="url(#gridCard1)" />
+              <path d="M44 136 H112 V60 H228 V106" fill="none" stroke="url(#snakeCard1)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="228" cy="106" r="12" fill="#a5ecd6" />
+              <circle cx="223" cy="102" r="2" fill="#13201b" />
+              <circle cx="233" cy="102" r="2" fill="#13201b" />
+              <circle cx="276" cy="56" r="10" fill="#e4603a" />
+              <circle cx="272" cy="52" r="3" fill="#ffb69e" />
+            </svg>
+          </div>
+          <div class="card-body">
+            <p class="card-cat">Arcade · 街机</p>
+            <h3>贪吃蛇</h3>
+            <p>吃掉果实、越变越长，节奏逐渐加快的经典之作。</p>
+            <span class="card-go"><span>开始游戏</span><span>PLAY →</span></span>
+          </div>
+        </a>
+
+        <a class="game-card" href="2048/">
+          <div class="card-thumb thumb-2048">
+            <div class="mini-grid" aria-hidden="true">
+              <div class="mini-tile t2">2</div>
+              <div class="mini-tile t4">4</div>
+              <div class="mini-tile t-empty"></div>
+              <div class="mini-tile t-empty"></div>
+              <div class="mini-tile t-empty"></div>
+              <div class="mini-tile t8">8</div>
+              <div class="mini-tile t16">16</div>
+              <div class="mini-tile t-empty"></div>
+              <div class="mini-tile t-empty"></div>
+              <div class="mini-tile t32">32</div>
+              <div class="mini-tile t64">64</div>
+              <div class="mini-tile t128">128</div>
+              <div class="mini-tile t-empty"></div>
+              <div class="mini-tile t-empty"></div>
+              <div class="mini-tile t-empty"></div>
+              <div class="mini-tile t-empty"></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-cat">Puzzle · 数字</p>
+            <h3>2048</h3>
+            <p>滑动合并相同数字，从 2 一路合到 2048。</p>
+            <span class="card-go"><span>开始游戏</span><span>PLAY →</span></span>
+          </div>
+        </a>
+
+        <a class="game-card" href="memory/">
+          <div class="card-thumb thumb-memory">
+            <div class="memory-art" aria-hidden="true">
+              <div class="m-card dim">?</div>
+              <div class="m-card face">🍓</div>
+              <div class="m-card">?</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="card-cat">Memory · 记忆</p>
+            <h3>记忆翻牌</h3>
+            <p>翻开卡片找出所有相同图案，用最少步数完成配对。</p>
+            <span class="card-go"><span>开始游戏</span><span>PLAY →</span></span>
+          </div>
+        </a>
+      </div>
+      <!-- GAMES:END -->
+
+      <div class="coming-card" style="margin-top: 20px">
+        <span class="plus" aria-hidden="true">+</span>
+        <strong>更多经典正在路上</strong>
+        <span>打砖块、扫雷、俄罗斯方块……每天上新一款，明天再来看看。</span>
+      </div>
+    </section>
+
+    <!-- 为什么 -->
+    <section class="wrap section" id="why" aria-labelledby="why-title">
+      <header class="sec-head">
+        <h2 id="why-title">为什么是每天一局</h2>
+        <span class="sec-tag">WHY DAILY</span>
+      </header>
+      <div class="why-grid">
+        <div class="why-item">
+          <span class="why-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" /></svg>
+          </span>
+          <h3>即开即玩</h3>
+          <p>打开网页就能玩，无需注册登录，也没有下载和安装。</p>
+        </div>
+        <div class="why-item">
+          <span class="why-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3" /><path d="M16 2v4M8 2v4M3 10h18" /></svg>
+          </span>
+          <h3>每天上新</h3>
+          <p>每天固定更新一款经典休闲游戏，越积越多，常来常新。</p>
+        </div>
+        <div class="why-item">
+          <span class="why-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3" /><path d="M11 18h2" /></svg>
+          </span>
+          <h3>手机也能玩</h3>
+          <p>自适应屏幕，支持触控滑动和屏幕方向键，通勤摸鱼都合适。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 关于 -->
+    <section class="wrap section" id="about" aria-labelledby="about-title">
+      <header class="sec-head">
+        <h2 id="about-title">关于每天一局</h2>
+        <span class="sec-tag">ABOUT</span>
+      </header>
+      <p class="about-text">「每天一局」是一个<strong>每日更新</strong>的在线小游戏合集，主打经典、休闲、即开即玩的 HTML5 小游戏。目前收录了贪吃蛇、2048、记忆翻牌等耐玩作品，后续会持续加入打砖块、扫雷、俄罗斯方块等经典玩法。</p>
+      <p class="about-text">所有游戏都在浏览器本地运行，不需要注册账号，也不会把游戏进度上传到服务器——最高分等记录只保存在你自己的浏览器里。建议收藏本站地址，每天来看一眼新游戏。</p>
+      <p class="about-text">本站由 <a href="https://yuchengyi520.github.io/" style="color: var(--accent); border-bottom: 1px solid currentColor">俞成一</a> 维护，源码托管在 <a href="https://github.com/yuchengyi520/mini-games" style="color: var(--accent); border-bottom: 1px solid currentColor">GitHub</a>。</p>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <div class="foot-brand">
+        <a class="brand" href="./" aria-label="每天一局 · 首页">
+          <span class="brand-seal" aria-hidden="true">游</span>
+          <span class="brand-text">
+            <span class="brand-name">每天一局</span>
+            <span class="brand-sub">DAILY MINI GAMES</span>
+          </span>
+        </a>
+        <p class="foot-tagline">每天一款经典休闲小游戏，即开即玩。无需登录，也没有广告弹窗。</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4>游戏</h4>
+          <ul>
+            <li><a href="snake/">贪吃蛇</a></li>
+            <li><a href="2048/">2048</a></li>
+            <li><a href="memory/">记忆翻牌</a></li>
+            <li><a href="#games">全部游戏</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>关于</h4>
+          <ul>
+            <li><a href="https://yuchengyi520.github.io/" rel="me">作者主页</a></li>
+            <li><a href="https://github.com/yuchengyi520/mini-games" rel="noopener">GitHub 仓库</a></li>
+            <li><a href="sitemap.xml">站点地图</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="wrap foot-bottom">
+      <span>© 2026 每天一局 · DAILY MINI GAMES</span>
+      <span>每日一款 · 浏览器本地运行</span>
+    </div>
+  </footer>
+
+  <script src="hub.js" defer></script>
+</body>
+</html>

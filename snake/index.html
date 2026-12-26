@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>贪吃蛇在线玩 · 经典 HTML5 贪吃蛇小游戏 | 每天一局</title>
+  <meta name="description" content="免费在线玩经典贪吃蛇小游戏：用方向键、WASD 或手机滑动控制小蛇吃果实，速度越来越快，挑战你的最高分。无需登录下载，打开浏览器即开即玩。" />
+  <meta name="keywords" content="贪吃蛇,贪吃蛇在线玩,贪吃蛇小游戏,HTML5小游戏,经典小游戏,手机贪吃蛇" />
+  <meta name="theme-color" content="#13201b" />
+  <link rel="canonical" href="https://yuchengyi520.github.io/mini-games/snake/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="每天一局" />
+  <meta property="og:title" content="贪吃蛇在线玩 · 每天一局" />
+  <meta property="og:description" content="经典贪吃蛇小游戏，支持方向键、WASD、滑动与屏幕方向键，即开即玩。" />
+  <meta property="og:url" content="https://yuchengyi520.github.io/mini-games/snake/" />
+  <meta property="og:image" content="https://yuchengyi520.github.io/mini-games/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../site.css" />
+  <link rel="stylesheet" href="../assets/game-shell.css" />
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "贪吃蛇",
+    "url": "https://yuchengyi520.github.io/mini-games/snake/",
+    "description": "经典 HTML5 贪吃蛇小游戏：控制小蛇吃掉果实不断变长，速度逐渐加快，支持键盘、滑动与屏幕方向键。",
+    "genre": ["街机", "休闲"],
+    "gamePlatform": ["Web Browser"],
+    "operatingSystem": "Any",
+    "applicationCategory": "Game",
+    "isAccessibleForFree": true,
+    "inLanguage": "zh-CN",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "每天一局",
+      "url": "https://yuchengyi520.github.io/mini-games/"
+    }
+  }
+  </script>
+  <style>
+    /* 贪吃蛇页面专属 */
+    .snake-inner {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .board-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #12201a;
+    }
+
+    #board {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    .dpad {
+      display: none;
+      grid-template-columns: repeat(3, 52px);
+      grid-template-rows: repeat(2, 52px);
+      gap: 8px;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
+    .dpad-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 19px;
+      line-height: 1;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.12s var(--ease), background 0.12s var(--ease), border-color 0.12s var(--ease);
+    }
+
+    .dpad-btn:active {
+      transform: scale(0.94);
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .dpad-btn[data-dir="up"] { grid-column: 2; grid-row: 1; }
+    .dpad-btn[data-dir="left"] { grid-column: 1; grid-row: 2; }
+    .dpad-btn[data-dir="down"] { grid-column: 2; grid-row: 2; }
+    .dpad-btn[data-dir="right"] { grid-column: 3; grid-row: 2; }
+
+    @media (hover: none), (max-width: 720px) {
+      .dpad { display: grid; }
+    }
+  </style>
+</head>
+<body class="game-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../" aria-label="每天一局 · 返回首页">
+        <span class="brand-seal" aria-hidden="true">游</span>
+        <span class="brand-text">
+          <span class="brand-name">每天一局</span>
+          <span class="brand-sub">DAILY MINI GAMES</span>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="主导航">
+        <a href="../">全部游戏</a>
+        <a href="../snake/" aria-current="page">贪吃蛇</a>
+        <a href="../2048/" class="nav-hide-m">2048</a>
+        <a href="../memory/" class="nav-hide-m">记忆翻牌</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap game-wrap">
+    <nav class="crumbs" aria-label="面包屑">
+      <a href="../">← 全部游戏</a>
+      <span class="sep">/</span>
+      <span>贪吃蛇</span>
+    </nav>
+
+    <header class="game-head">
+      <div>
+        <p class="eyebrow">Arcade · 街机</p>
+        <h1>贪吃蛇</h1>
+        <p class="game-desc">经典街机玩法：控制小蛇吃掉果实不断变长，节奏会越来越快。别撞墙，也别咬到自己。</p>
+      </div>
+      <ul class="meta-chips">
+        <li>方向键 / WASD</li>
+        <li>支持滑动</li>
+        <li>本地最高分</li>
+      </ul>
+    </header>
+
+    <section class="stage" aria-label="贪吃蛇游戏区域">
+      <div class="snake-inner">
+        <div class="hud">
+          <div class="scores">
+            <div class="score">
+              <span class="score-label">得分</span>
+              <strong id="score">0</strong>
+            </div>
+            <div class="score">
+              <span class="score-label">最高分</span>
+              <strong id="best">0</strong>
+            </div>
+          </div>
+          <div class="hud-actions">
+            <button id="pauseBtn" class="btn btn-ghost btn-sm" type="button">暂停</button>
+            <button id="restartBtn" class="btn btn-ghost btn-sm" type="button">重开</button>
+          </div>
+        </div>
+
+        <div class="board-wrap">
+          <canvas id="board" width="480" height="480" aria-label="贪吃蛇游戏棋盘"></canvas>
+          <div class="overlay" id="overlay">
+            <div class="overlay-card">
+              <p class="overlay-kicker" id="ovKicker">准备开始</p>
+              <h2 id="ovTitle">贪吃蛇</h2>
+              <p id="ovText">用方向键 / WASD 或滑动屏幕控制方向，吃掉果实变长。</p>
+              <div class="overlay-actions">
+                <button id="startBtn" class="btn btn-accent" type="button">开始游戏</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dpad" aria-label="屏幕方向键">
+          <button class="dpad-btn" type="button" data-dir="up" aria-label="向上">↑</button>
+          <button class="dpad-btn" type="button" data-dir="left" aria-label="向左">←</button>
+          <button class="dpad-btn" type="button" data-dir="down" aria-label="向下">↓</button>
+          <button class="dpad-btn" type="button" data-dir="right" aria-label="向右">→</button>
+        </div>
+
+        <p class="hint">
+          <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> / <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 控制方向 · <kbd>空格</kbd> 暂停 · <kbd>R</kbd> 重开
+        </p>
+      </div>
+    </section>
+
+    <section class="game-notes">
+      <h2>玩法说明</h2>
+      <div class="notes-grid">
+        <div>
+          <h3>怎么玩</h3>
+          <ul class="notes-list">
+            <li>每吃到一个果实得 10 分，小蛇身体会变长一节。</li>
+            <li>撞到墙壁或自己的身体，游戏结束。</li>
+            <li>得分越高，移动速度越快，挑战反应极限。</li>
+            <li>最高分只保存在当前浏览器本地，不会上传。</li>
+          </ul>
+        </div>
+        <div>
+          <h3>小贴士</h3>
+          <ul class="notes-list">
+            <li>提前想好下一步，不要贴着墙走，给自己留出转弯空间。</li>
+            <li>蛇身变长后尽量绕外圈，别把自己围进死胡同。</li>
+            <li>手机上可以用拇指在棋盘上滑动，也可以用下方方向键。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="more-games" aria-label="更多游戏">
+      <h2>接着玩</h2>
+      <div class="more-grid">
+        <a class="more-card" href="../2048/">
+          <span class="more-icon icon-2048" aria-hidden="true">2048</span>
+          <span><strong>2048</strong><span>滑动合并数字，冲击 2048</span></span>
+        </a>
+        <a class="more-card" href="../memory/">
+          <span class="more-icon icon-memory" aria-hidden="true">?</span>
+          <span><strong>记忆翻牌</strong><span>翻牌配对，挑战最少步数</span></span>
+        </a>
+      </div>
+      <p class="game-foot-note">每天一局 · 每天上新一款经典小游戏 · <a href="../">返回全部游戏</a></p>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <div class="foot-brand">
+        <a class="brand" href="../" aria-label="每天一局 · 返回首页">
+          <span class="brand-seal" aria-hidden="true">游</span>
+          <span class="brand-text">
+            <span class="brand-name">每天一局</span>
+            <span class="brand-sub">DAILY MINI GAMES</span>
+          </span>
+        </a>
+        <p class="foot-tagline">每天一款经典休闲小游戏，即开即玩。无需登录，也没有广告弹窗。</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4>游戏</h4>
+          <ul>
+            <li><a href="../snake/">贪吃蛇</a></li>
+            <li><a href="../2048/">2048</a></li>
+            <li><a href="../memory/">记忆翻牌</a></li>
+            <li><a href="../#games">全部游戏</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>关于</h4>
+          <ul>
+            <li><a href="https://yuchengyi520.github.io/" rel="me">作者主页</a></li>
+            <li><a href="https://github.com/yuchengyi520/mini-games" rel="noopener">GitHub 仓库</a></li>
+            <li><a href="../sitemap.xml">站点地图</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="wrap foot-bottom">
+      <span>© 2026 每天一局 · DAILY MINI GAMES</span>
+      <span>每日一款 · 浏览器本地运行</span>
+    </div>
+  </footer>
+
+  <script src="snake.js"></script>
+</body>
+</html>

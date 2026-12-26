@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2048 在线玩 · 经典数字合并小游戏 | 每天一局</title>
+  <meta name="description" content="免费在线玩 2048：用方向键、WASD 或手指滑动合并相同数字方块，从 2 一路合到 2048。无需登录下载，手机电脑打开即玩，自动记录最高分。" />
+  <meta name="keywords" content="2048,2048在线玩,2048小游戏,数字合并游戏,益智小游戏,HTML5小游戏" />
+  <meta name="theme-color" content="#13201b" />
+  <link rel="canonical" href="https://yuchengyi520.github.io/mini-games/2048/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="每天一局" />
+  <meta property="og:title" content="2048 在线玩 · 每天一局" />
+  <meta property="og:description" content="经典数字合并游戏 2048，支持键盘、WASD 与手机滑动，即开即玩。" />
+  <meta property="og:url" content="https://yuchengyi520.github.io/mini-games/2048/" />
+  <meta property="og:image" content="https://yuchengyi520.github.io/mini-games/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../site.css" />
+  <link rel="stylesheet" href="../assets/game-shell.css" />
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "2048",
+    "url": "https://yuchengyi520.github.io/mini-games/2048/",
+    "description": "经典数字合并益智游戏 2048：滑动合并相同数字，挑战合成 2048。",
+    "genre": ["益智", "数字"],
+    "gamePlatform": ["Web Browser"],
+    "operatingSystem": "Any",
+    "applicationCategory": "Game",
+    "isAccessibleForFree": true,
+    "inLanguage": "zh-CN",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "每天一局",
+      "url": "https://yuchengyi520.github.io/mini-games/"
+    }
+  }
+  </script>
+  <style>
+    /* 2048 页面专属 */
+    .board-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #e9ece5;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+    }
+
+    .board-wrap:active {
+      cursor: grabbing;
+    }
+
+    .board {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      padding: 10px;
+      background: #e9ece5;
+    }
+
+    .grid-bg {
+      position: absolute;
+      inset: 10px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .grid-bg span {
+      border-radius: 10px;
+      background: rgba(21, 33, 28, 0.06);
+    }
+
+    .tiles {
+      position: absolute;
+      inset: 10px;
+      --gap: 10px;
+    }
+
+    .tile {
+      position: absolute;
+      width: calc((100% - 3 * var(--gap)) / 4);
+      height: calc((100% - 3 * var(--gap)) / 4);
+      left: calc(var(--col) * (25% + var(--gap) / 4));
+      top: calc(var(--row) * (25% + var(--gap) / 4));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      font-family: var(--serif);
+      font-size: clamp(22px, 5vw, 35px);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      color: #3c4a43;
+      background: #ece7db;
+      transition: left 0.13s cubic-bezier(0.3, 0.7, 0.4, 1), top 0.13s cubic-bezier(0.3, 0.7, 0.4, 1);
+      will-change: left, top;
+    }
+
+    .tile[data-value="2"] { background: #ece7db; color: #3c4a43; }
+    .tile[data-value="4"] { background: #e2dac6; color: #3c4a43; }
+    .tile[data-value="8"] { background: #f0b27a; color: #3a2114; }
+    .tile[data-value="16"] { background: #eb8b5e; color: #fff; }
+    .tile[data-value="32"] { background: #e4603a; color: #fff; }
+    .tile[data-value="64"] { background: #c9431f; color: #fff; }
+    .tile[data-value="128"] { background: #7dd7b9; color: #10241d; }
+    .tile[data-value="256"] { background: #4bbd99; color: #10241d; }
+    .tile[data-value="512"] { background: #1f9b7d; color: #fff; }
+    .tile[data-value="1024"] { background: #0b6b57; color: #fff; }
+    .tile[data-value="2048"] { background: #13201b; color: #7dd7b9; }
+    .tile[data-value="big"] { background: #0a1512; color: #7dd7b9; }
+
+    .tile.len-3 { font-size: clamp(19px, 4.2vw, 29px); }
+    .tile.len-4 { font-size: clamp(16px, 3.5vw, 24px); }
+    .tile.len-5 { font-size: clamp(14px, 3vw, 20px); }
+
+    .tile.pop {
+      animation: tilePop 0.17s ease;
+    }
+
+    @keyframes tilePop {
+      0% { transform: scale(0.55); }
+      70% { transform: scale(1.07); }
+      100% { transform: scale(1); }
+    }
+
+    @media (max-width: 480px) {
+      .grid-bg { gap: 8px; inset: 8px; }
+      .board { padding: 8px; }
+      .tiles { inset: 8px; --gap: 8px; }
+      .grid-bg span, .tile { border-radius: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tile { transition: none; }
+      .tile.pop { animation: none; }
+    }
+  </style>
+</head>
+<body class="game-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../" aria-label="每天一局 · 返回首页">
+        <span class="brand-seal" aria-hidden="true">游</span>
+        <span class="brand-text">
+          <span class="brand-name">每天一局</span>
+          <span class="brand-sub">DAILY MINI GAMES</span>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="主导航">
+        <a href="../">全部游戏</a>
+        <a href="../snake/" class="nav-hide-m">贪吃蛇</a>
+        <a href="../2048/" aria-current="page">2048</a>
+        <a href="../memory/" class="nav-hide-m">记忆翻牌</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap game-wrap">
+    <nav class="crumbs" aria-label="面包屑">
+      <a href="../">← 全部游戏</a>
+      <span class="sep">/</span>
+      <span>2048</span>
+    </nav>
+
+    <header class="game-head">
+      <div>
+        <p class="eyebrow">Puzzle · 数字</p>
+        <h1>2048</h1>
+        <p class="game-desc">滑动合并相同数字，从 2 一路合到 2048。规则一分钟学会，想拿高分却要动点脑子。</p>
+      </div>
+      <ul class="meta-chips">
+        <li>方向键 / WASD</li>
+        <li>支持滑动</li>
+        <li>本地最高分</li>
+      </ul>
+    </header>
+
+    <section class="stage" aria-label="2048 游戏区域">
+      <div class="hud" style="max-width: 460px; margin-left: auto; margin-right: auto">
+        <div class="scores">
+          <div class="score">
+            <span class="score-label">得分</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="score">
+            <span class="score-label">最高分</span>
+            <strong id="best">0</strong>
+          </div>
+        </div>
+        <div class="hud-actions">
+          <button id="newBtn" class="btn btn-ghost btn-sm" type="button">新游戏</button>
+        </div>
+      </div>
+
+      <div class="board-wrap" id="boardWrap">
+        <div class="board" aria-label="2048 棋盘">
+          <div class="grid-bg" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="tiles" id="tiles"></div>
+        </div>
+
+        <div class="overlay is-hidden" id="overlay">
+          <div class="overlay-card">
+            <p class="overlay-kicker" id="ovKicker">游戏结束</p>
+            <h2 id="ovTitle">没有可移动的方块了</h2>
+            <p id="ovText"></p>
+            <div class="overlay-actions">
+              <button id="ovPrimary" class="btn btn-accent" type="button">再来一局</button>
+              <button id="ovSecondary" class="btn btn-ghost" type="button" hidden>再来一局</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="hint">
+        <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> / <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动方块 · 也可以在棋盘上滑动 · <kbd>R</kbd> 新游戏
+      </p>
+    </section>
+
+    <section class="game-notes">
+      <h2>玩法说明</h2>
+      <div class="notes-grid">
+        <div>
+          <h3>怎么玩</h3>
+          <ul class="notes-list">
+            <li>每次滑动，所有方块都会朝同一个方向移动到底。</li>
+            <li>两个数字相同的方块相撞会合并成它们的和，每步最多合并一次。</li>
+            <li>每次有效移动后，棋盘上会随机出现一个 2 或 4。</li>
+            <li>合成 2048 即达成目标，可以继续挑战更高数字；棋盘填满且无法合并时结束。</li>
+          </ul>
+        </div>
+        <div>
+          <h3>小贴士</h3>
+          <ul class="notes-list">
+            <li>把最大的数字固定在一个角落，不要轻易把它挪出来。</li>
+            <li>尽量让数字沿着一条边从小到大排列，留出合并空间。</li>
+            <li>不要无脑轮流按方向，每一步都想好会把新方块留在哪里。</li>
+            <li>最高分只保存在当前浏览器本地，不会上传。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="more-games" aria-label="更多游戏">
+      <h2>接着玩</h2>
+      <div class="more-grid">
+        <a class="more-card" href="../snake/">
+          <span class="more-icon" aria-hidden="true">蛇</span>
+          <span><strong>贪吃蛇</strong><span>经典街机，越吃越快</span></span>
+        </a>
+        <a class="more-card" href="../memory/">
+          <span class="more-icon icon-memory" aria-hidden="true">?</span>
+          <span><strong>记忆翻牌</strong><span>翻牌配对，挑战最少步数</span></span>
+        </a>
+      </div>
+      <p class="game-foot-note">每天一局 · 每天上新一款经典小游戏 · <a href="../">返回全部游戏</a></p>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <div class="foot-brand">
+        <a class="brand" href="../" aria-label="每天一局 · 返回首页">
+          <span class="brand-seal" aria-hidden="true">游</span>
+          <span class="brand-text">
+            <span class="brand-name">每天一局</span>
+            <span class="brand-sub">DAILY MINI GAMES</span>
+          </span>
+        </a>
+        <p class="foot-tagline">每天一款经典休闲小游戏，即开即玩。无需登录，也没有广告弹窗。</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4>游戏</h4>
+          <ul>
+            <li><a href="../snake/">贪吃蛇</a></li>
+            <li><a href="../2048/">2048</a></li>
+            <li><a href="../memory/">记忆翻牌</a></li>
+            <li><a href="../#games">全部游戏</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>关于</h4>
+          <ul>
+            <li><a href="https://yuchengyi520.github.io/" rel="me">作者主页</a></li>
+            <li><a href="https://github.com/yuchengyi520/mini-games" rel="noopener">GitHub 仓库</a></li>
+            <li><a href="../sitemap.xml">站点地图</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="wrap foot-bottom">
+      <span>© 2026 每天一局 · DAILY MINI GAMES</span>
+      <span>每日一款 · 浏览器本地运行</span>
+    </div>
+  </footer>
+
+  <script src="2048.js"></script>
+</body>
+</html>
