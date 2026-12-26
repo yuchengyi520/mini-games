@@ -323,7 +323,7 @@ button {
   grid-template-columns: 1.12fr 0.88fr;
   gap: 44px;
   align-items: center;
-  padding: 66px 0 46px;
+  padding: 66px 28px 46px;
 }
 
 .hero h1 {
@@ -1094,7 +1094,7 @@ button {
   }
 
   .hero {
-    padding: 38px 0 30px;
+    padding: 38px 20px 30px;
   }
 
   .hero-sub {

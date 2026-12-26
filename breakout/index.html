@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>打砖块在线玩 · 经典 HTML5 打砖块小游戏 | 每天一局</title>
+  <meta name="description" content="免费在线玩经典打砖块小游戏：左右移动挡板反弹小球，击碎全部砖块过关。支持方向键、A/D、鼠标拖动和手机触控，三关递进、三条生命，自动记录最高分，无需登录下载，打开浏览器即开即玩。" />
+  <meta name="keywords" content="打砖块,打砖块在线玩,打砖块小游戏,经典小游戏,街机小游戏,HTML5小游戏,手机打砖块" />
+  <meta name="theme-color" content="#13201b" />
+  <link rel="canonical" href="https://yuchengyi520.github.io/mini-games/breakout/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="每天一局" />
+  <meta property="og:title" content="打砖块在线玩 · 每天一局" />
+  <meta property="og:description" content="经典打砖块小游戏：移动挡板反弹小球，击碎全部砖块过关。三关递进、三条生命，支持键盘、鼠标拖动与手机触控。" />
+  <meta property="og:url" content="https://yuchengyi520.github.io/mini-games/breakout/" />
+  <meta property="og:image" content="https://yuchengyi520.github.io/mini-games/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="打砖块在线玩 · 每天一局" />
+  <meta name="twitter:description" content="经典打砖块小游戏：移动挡板反弹小球，击碎全部砖块过关，即开即玩。" />
+  <meta name="twitter:image" content="https://yuchengyi520.github.io/mini-games/og-cover.png" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../site.css" />
+  <link rel="stylesheet" href="../assets/game-shell.css" />
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "打砖块",
+    "url": "https://yuchengyi520.github.io/mini-games/breakout/",
+    "description": "经典 HTML5 打砖块小游戏：左右移动挡板反弹小球，击碎全部砖块过关，三关递进、三条生命，支持键盘、鼠标拖动与触屏操作。",
+    "genre": ["街机", "休闲", "反应"],
+    "gamePlatform": ["Web Browser"],
+    "operatingSystem": "Any",
+    "applicationCategory": "Game",
+    "isAccessibleForFree": true,
+    "inLanguage": "zh-CN",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "每天一局",
+      "url": "https://yuchengyi520.github.io/mini-games/"
+    }
+  }
+  </script>
+  <style>
+    /* 打砖块页面专属 */
+    .breakout-inner {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+
+    .status-row #levelText {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .board-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #12201a;
+    }
+
+    #board {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      touch-action: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .pad {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      max-width: 320px;
+      margin: 14px auto 0;
+    }
+
+    .pad-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 54px;
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 19px;
+      line-height: 1;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.12s var(--ease), background 0.12s var(--ease), border-color 0.12s var(--ease);
+    }
+
+    .pad-btn:active,
+    .pad-btn.is-down {
+      transform: scale(0.96);
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    @media (hover: none), (max-width: 720px) {
+      .pad { display: grid; }
+    }
+
+    @media (max-width: 680px) {
+      .hud-actions .btn {
+        min-height: 42px;
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+  </style>
+</head>
+<body class="game-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../" aria-label="每天一局 · 返回首页">
+        <span class="brand-seal" aria-hidden="true">游</span>
+        <span class="brand-text">
+          <span class="brand-name">每天一局</span>
+          <span class="brand-sub">DAILY MINI GAMES</span>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="主导航">
+        <a href="../">全部游戏</a>
+        <a href="../snake/" class="nav-hide-m">贪吃蛇</a>
+        <a href="../2048/" class="nav-hide-m">2048</a>
+        <a href="../memory/" class="nav-hide-m">记忆翻牌</a>
+        <a href="../breakout/" aria-current="page">打砖块</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap game-wrap">
+    <nav class="crumbs" aria-label="面包屑">
+      <a href="../">← 全部游戏</a>
+      <span class="sep">/</span>
+      <span>打砖块</span>
+    </nav>
+
+    <header class="game-head">
+      <div>
+        <p class="eyebrow">Arcade · 街机</p>
+        <h1>打砖块</h1>
+        <p class="game-desc">经典街机消遣：左右移动底部挡板，把小球反弹回去，击碎场上所有砖块就能过关。三关难度递增，别让球落到屏幕底部。</p>
+      </div>
+      <ul class="meta-chips">
+        <li>方向键 / A D</li>
+        <li>鼠标拖动</li>
+        <li>触屏可玩</li>
+        <li>本地最高分</li>
+      </ul>
+    </header>
+
+    <section class="stage" aria-label="打砖块游戏区域">
+      <div class="breakout-inner">
+        <div class="hud">
+          <div class="scores">
+            <div class="score">
+              <span class="score-label">得分</span>
+              <strong id="score">0</strong>
+            </div>
+            <div class="score">
+              <span class="score-label">最高分</span>
+              <strong id="best">0</strong>
+            </div>
+            <div class="score">
+              <span class="score-label">生命</span>
+              <strong id="lives">3</strong>
+            </div>
+          </div>
+          <div class="hud-actions">
+            <button id="pauseBtn" class="btn btn-ghost btn-sm" type="button" disabled>暂停</button>
+            <button id="restartBtn" class="btn btn-ghost btn-sm" type="button">重开</button>
+          </div>
+        </div>
+
+        <div class="status-row" aria-live="off">
+          <span id="levelText">第 1 / 3 关</span>
+          <span id="bricksText">剩余砖块 45</span>
+        </div>
+
+        <div class="board-wrap">
+          <canvas id="board" width="480" height="600" aria-label="打砖块游戏棋盘"></canvas>
+          <div class="overlay" id="overlay">
+            <div class="overlay-card">
+              <p class="overlay-kicker" id="ovKicker">准备开始</p>
+              <h2 id="ovTitle">打砖块</h2>
+              <p id="ovText">左右移动挡板把球反弹回去，击碎全部砖块即可过关。共 3 关、3 条命。</p>
+              <div class="overlay-actions">
+                <button id="startBtn" class="btn btn-accent" type="button">开始游戏</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pad" aria-label="屏幕移动按钮">
+          <button class="pad-btn" type="button" data-dir="left" aria-label="向左移动挡板">◀</button>
+          <button class="pad-btn" type="button" data-dir="right" aria-label="向右移动挡板">▶</button>
+        </div>
+
+        <p class="hint">
+          <kbd>←</kbd> <kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd> 移动挡板 · <kbd>空格</kbd> 发球 / 暂停 · <kbd>R</kbd> 重开
+        </p>
+      </div>
+    </section>
+
+    <section class="game-notes">
+      <h2>玩法说明</h2>
+      <div class="notes-grid">
+        <div>
+          <h3>怎么玩</h3>
+          <ul class="notes-list">
+            <li>左右移动底部挡板把小球反弹回去，球落到屏幕底部就会损失一条命。</li>
+            <li>绿色砖块击打 1 下碎裂，橙色砖块需要 2 下；每击中一次得 10 分，击碎再得 10 分。</li>
+            <li>清空当前关卡的所有砖块即可过关，共 3 关，每过一关奖励 100 分，球速也会随之加快。</li>
+            <li>开局有 3 条命，全部用完游戏结束；最高分只保存在当前浏览器本地，不会上传。</li>
+          </ul>
+        </div>
+        <div>
+          <h3>小贴士</h3>
+          <ul class="notes-list">
+            <li>用挡板的左右边缘接球可以改变反弹角度，把球打向砖块稀疏的一侧。</li>
+            <li>优先击碎挡路的那一列砖块，让球能一路向上弹到顶再落下来。</li>
+            <li>每过一关球速都会提升，提前把挡板移到落点附近，别等球快到了才追。</li>
+            <li>手机可以在棋盘上按住拖动，也可以用下方的 ◀ ▶ 按钮；电脑用方向键或 A / D 更跟手。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="more-games" aria-label="更多游戏">
+      <h2>接着玩</h2>
+      <div class="more-grid">
+        <a class="more-card" href="../snake/">
+          <span class="more-icon" aria-hidden="true">蛇</span>
+          <span><strong>贪吃蛇</strong><span>经典街机，越吃越快</span></span>
+        </a>
+        <a class="more-card" href="../2048/">
+          <span class="more-icon icon-2048" aria-hidden="true">2048</span>
+          <span><strong>2048</strong><span>滑动合并数字，冲击 2048</span></span>
+        </a>
+      </div>
+      <p class="game-foot-note">每天一局 · 每天上新一款经典小游戏 · <a href="../">返回全部游戏</a></p>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <div class="foot-brand">
+        <a class="brand" href="../" aria-label="每天一局 · 返回首页">
+          <span class="brand-seal" aria-hidden="true">游</span>
+          <span class="brand-text">
+            <span class="brand-name">每天一局</span>
+            <span class="brand-sub">DAILY MINI GAMES</span>
+          </span>
+        </a>
+        <p class="foot-tagline">每天一款经典休闲小游戏，即开即玩。无需登录，也没有广告弹窗。</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4>游戏</h4>
+          <ul>
+            <li><a href="../snake/">贪吃蛇</a></li>
+            <li><a href="../2048/">2048</a></li>
+            <li><a href="../memory/">记忆翻牌</a></li>
+            <li><a href="../breakout/">打砖块</a></li>
+            <li><a href="../#games">全部游戏</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>关于</h4>
+          <ul>
+            <li><a href="https://yuchengyi520.github.io/" rel="me">作者主页</a></li>
+            <li><a href="https://github.com/yuchengyi520/mini-games" rel="noopener">GitHub 仓库</a></li>
+            <li><a href="../sitemap.xml">站点地图</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="wrap foot-bottom">
+      <span>© 2026 每天一局 · DAILY MINI GAMES</span>
+      <span>每日一款 · 浏览器本地运行</span>
+    </div>
+  </footer>
+
+  <script src="breakout.js"></script>
+</body>
+</html>
