@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>井字棋在线玩 · 经典三子棋人机对战小游戏 | 每天一局</title>
+  <meta name="description" content="免费在线玩经典井字棋小游戏：3×3 棋盘轮流落子，你执 X 先手、电脑执 O，先把三个标记连成一线就获胜。提供简单、普通、大师三档难度，支持鼠标、触屏与键盘操作，自动记录本地胜负战绩，即开即玩。" />
+  <meta name="keywords" content="井字棋,井字棋在线玩,井字棋小游戏,三子棋,tic tac toe,经典小游戏,益智小游戏,HTML5小游戏,人机对战" />
+  <meta name="theme-color" content="#13201b" />
+  <link rel="canonical" href="https://yuchengyi520.github.io/mini-games/tic-tac-toe/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="每天一局" />
+  <meta property="og:title" content="井字棋在线玩 · 每天一局" />
+  <meta property="og:description" content="经典井字棋人机对战：3×3 棋盘轮流落子，三子连线获胜。简单、普通、大师三档难度，支持鼠标、触屏与键盘操作。" />
+  <meta property="og:url" content="https://yuchengyi520.github.io/mini-games/tic-tac-toe/" />
+  <meta property="og:image" content="https://yuchengyi520.github.io/mini-games/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="井字棋在线玩 · 每天一局" />
+  <meta name="twitter:description" content="经典井字棋人机对战：3×3 棋盘轮流落子，三子连线获胜，三档难度即开即玩。" />
+  <meta name="twitter:image" content="https://yuchengyi520.github.io/mini-games/og-cover.png" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../site.css" />
+  <link rel="stylesheet" href="../assets/game-shell.css" />
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "井字棋",
+    "url": "https://yuchengyi520.github.io/mini-games/tic-tac-toe/",
+    "description": "经典 HTML5 井字棋人机对战小游戏：3×3 棋盘轮流落子，你执 X 先手、电脑执 O，三子连线获胜，提供简单、普通、大师三档难度。",
+    "genre": ["棋类", "益智", "休闲"],
+    "gamePlatform": ["Web Browser"],
+    "operatingSystem": "Any",
+    "applicationCategory": "Game",
+    "isAccessibleForFree": true,
+    "inLanguage": "zh-CN",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "每天一局",
+      "url": "https://yuchengyi520.github.io/mini-games/"
+    }
+  }
+  </script>
+  <style>
+    /* 井字棋页面专属 */
+    .ttt-inner {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      margin-bottom: 12px;
+      min-height: 38px;
+    }
+
+    .turn-status {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.03em;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .diff-group {
+      display: inline-flex;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .diff-btn {
+      min-height: 36px;
+      padding: 4px 12px;
+      border: 0;
+      background: transparent;
+      color: var(--ink-2);
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      line-height: 1.4;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.18s var(--ease), color 0.18s var(--ease);
+    }
+
+    .diff-btn + .diff-btn {
+      border-left: 1px solid var(--line-strong);
+    }
+
+    .diff-btn:hover:not([aria-pressed="true"]) {
+      background: var(--surface);
+    }
+
+    .diff-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .board-wrap {
+      position: relative;
+      max-width: 380px;
+      margin: 0 auto;
+      padding: 10px;
+      border-radius: 18px;
+      background: #e7ebe4;
+    }
+
+    .ttt-board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .ttt-board.is-kb .cell:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      z-index: 2;
+    }
+
+    .cell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      padding: 0;
+      border: 0;
+      border-radius: 14px;
+      background: linear-gradient(160deg, #f4f6f2, #e2e8e1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -2px 0 rgba(19, 32, 27, 0.09);
+      color: var(--ink);
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      transition: transform 0.1s var(--ease), background 0.15s var(--ease), box-shadow 0.15s var(--ease);
+    }
+
+    .cell:hover:not(.is-x):not(.is-o) {
+      background: linear-gradient(160deg, #f9fbf8, #e9eee8);
+    }
+
+    .cell:active:not(.is-x):not(.is-o) {
+      transform: scale(0.97);
+    }
+
+    .cell.is-x,
+    .cell.is-o {
+      cursor: default;
+    }
+
+    .cell svg {
+      display: block;
+      width: 58%;
+      height: 58%;
+    }
+
+    .cell.is-x svg { color: var(--accent); }
+    .cell.is-o svg { color: var(--pop); }
+
+    .cell.is-x {
+      background: linear-gradient(160deg, #f2f8f5, #deefe7);
+      box-shadow: inset 0 0 0 1px rgba(11, 107, 87, 0.16), inset 0 -2px 0 rgba(11, 107, 87, 0.08);
+    }
+
+    .cell.is-o {
+      background: linear-gradient(160deg, #fff6f1, #f9e4da);
+      box-shadow: inset 0 0 0 1px rgba(228, 96, 58, 0.18), inset 0 -2px 0 rgba(228, 96, 58, 0.08);
+    }
+
+    .cell.is-win.is-x {
+      color: var(--accent);
+      background: linear-gradient(160deg, #e4f3ec, #cfe9de);
+      box-shadow: inset 0 0 0 2px currentColor, 0 10px 20px -14px rgba(19, 32, 27, 0.5);
+      animation: winPop 0.36s var(--ease);
+    }
+
+    .cell.is-win.is-o {
+      color: var(--pop);
+      background: linear-gradient(160deg, #fdeee6, #f8d9cc);
+      box-shadow: inset 0 0 0 2px currentColor, 0 10px 20px -14px rgba(19, 32, 27, 0.5);
+      animation: winPop 0.36s var(--ease);
+    }
+
+    @keyframes winPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    @media (max-width: 680px) {
+      .diff-btn {
+        min-height: 42px;
+        padding: 4px 13px;
+      }
+
+      .hud-actions .btn {
+        min-height: 42px;
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cell { transition: none; }
+      .cell.is-win.is-x,
+      .cell.is-win.is-o { animation: none; }
+    }
+  </style>
+</head>
+<body class="game-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../" aria-label="每天一局 · 返回首页">
+        <span class="brand-seal" aria-hidden="true">游</span>
+        <span class="brand-text">
+          <span class="brand-name">每天一局</span>
+          <span class="brand-sub">DAILY MINI GAMES</span>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="主导航">
+        <a href="../">全部游戏</a>
+        <a href="../snake/" class="nav-hide-m">贪吃蛇</a>
+        <a href="../2048/" class="nav-hide-m">2048</a>
+        <a href="../memory/" class="nav-hide-m">记忆翻牌</a>
+        <a href="../tic-tac-toe/" aria-current="page">井字棋</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap game-wrap">
+    <nav class="crumbs" aria-label="面包屑">
+      <a href="../">← 全部游戏</a>
+      <span class="sep">/</span>
+      <span>井字棋</span>
+    </nav>
+
+    <header class="game-head">
+      <div>
+        <p class="eyebrow">Board · 棋类</p>
+        <h1>井字棋</h1>
+        <p class="game-desc">纸上最经典的三子连线游戏：你执 X 先手，电脑执 O，轮流在 3×3 棋盘上落子，谁先把三个标记连成横、竖或斜线就获胜。简单、普通、大师三档难度任你挑战。</p>
+      </div>
+      <ul class="meta-chips">
+        <li>鼠标 / 触屏点按</li>
+        <li>方向键 / WASD</li>
+        <li>三档电脑难度</li>
+        <li>本地胜负战绩</li>
+      </ul>
+    </header>
+
+    <section class="stage" aria-label="井字棋游戏区域">
+      <div class="ttt-inner">
+        <div class="hud">
+          <div class="scores">
+            <div class="score">
+              <span class="score-label">胜场</span>
+              <strong id="wins">0</strong>
+            </div>
+            <div class="score">
+              <span class="score-label">平局</span>
+              <strong id="draws">0</strong>
+            </div>
+            <div class="score">
+              <span class="score-label">负场</span>
+              <strong id="losses">0</strong>
+            </div>
+          </div>
+          <div class="hud-actions">
+            <button id="newBtn" class="btn btn-ghost btn-sm" type="button">新游戏</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <span class="turn-status" id="status" aria-live="polite">你执 X 先手，点击任意格子落子</span>
+          <div class="diff-group" role="group" aria-label="电脑难度">
+            <button class="diff-btn" type="button" data-level="easy" aria-pressed="false">简单</button>
+            <button class="diff-btn" type="button" data-level="normal" aria-pressed="true">普通</button>
+            <button class="diff-btn" type="button" data-level="master" aria-pressed="false">大师</button>
+          </div>
+        </div>
+
+        <div class="board-wrap">
+          <div class="ttt-board" id="board" aria-label="井字棋棋盘，3 行 3 列"></div>
+          <div class="overlay" id="overlay">
+            <div class="overlay-card">
+              <p class="overlay-kicker" id="ovKicker">准备开始</p>
+              <h2 id="ovTitle">井字棋</h2>
+              <p id="ovText">你执 X 先手，电脑执 O。率先把三个标记连成一线就获胜；下满九格仍无人连线则为平局。</p>
+              <div class="overlay-actions">
+                <button id="startBtn" class="btn btn-accent" type="button">开始游戏</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="hint">
+          <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> / <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动 · <kbd>Enter</kbd> / <kbd>空格</kbd> 落子 · <kbd>R</kbd> 新游戏 · 也可直接点按格子
+        </p>
+      </div>
+    </section>
+
+    <section class="game-notes">
+      <h2>玩法说明</h2>
+      <div class="notes-grid">
+        <div>
+          <h3>怎么玩</h3>
+          <ul class="notes-list">
+            <li>你执 X 先手，电脑执 O，双方轮流在 3×3 棋盘的空格中落子。</li>
+            <li>先把同一标记的三个格子连成横线、竖线或斜线的一方获胜；九个格子下满仍没人连线就是平局。</li>
+            <li>开局前可切换电脑难度：简单（基本不防守，适合新手）、普通（会堵你的连线）、大师（几乎不会犯错）。</li>
+            <li>电脑上用鼠标点按格子，或用 <kbd>方向键</kbd> / <kbd>WASD</kbd> 移动选中格、<kbd>Enter</kbd> / <kbd>空格</kbd> 落子，<kbd>R</kbd> 随时开始新的一局。</li>
+            <li>手机上直接用手指轻点格子即可落子。</li>
+            <li>胜、平、负战绩只保存在当前浏览器本地，不会上传。</li>
+          </ul>
+        </div>
+        <div>
+          <h3>小贴士</h3>
+          <ul class="notes-list">
+            <li>优先占四个角之一：角格能参与的连线最多，比先占边格更容易制造威胁。</li>
+            <li>及时堵住对手的「两子连线」，否则下一手就会被直接连成三子。</li>
+            <li>如果能同时制造两条可成线的路线（双杀），对手只能堵一边，你就能在下一手获胜。</li>
+            <li>普通难度只会堵眼前的连线，可以用双杀套路取胜；大师难度会走出最优解，试试看能不能逼平它。</li>
+            <li>切换难度会立刻开始新的一局，当前战绩会一直累计。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="more-games" aria-label="更多游戏">
+      <h2>接着玩</h2>
+      <div class="more-grid">
+        <a class="more-card" href="../tetris/">
+          <span class="more-icon" aria-hidden="true">方</span>
+          <span><strong>俄罗斯方块</strong><span>移动旋转下落方块，填满整行消行</span></span>
+        </a>
+        <a class="more-card" href="../minesweeper/">
+          <span class="more-icon" aria-hidden="true">雷</span>
+          <span><strong>扫雷</strong><span>推理标雷，翻开全部安全格</span></span>
+        </a>
+        <a class="more-card" href="../2048/">
+          <span class="more-icon icon-2048" aria-hidden="true">2048</span>
+          <span><strong>2048</strong><span>滑动合并数字，冲击 2048</span></span>
+        </a>
+      </div>
+      <p class="game-foot-note">每天一局 · 每天上新一款经典小游戏 · <a href="../">返回全部游戏</a></p>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <div class="foot-brand">
+        <a class="brand" href="../" aria-label="每天一局 · 返回首页">
+          <span class="brand-seal" aria-hidden="true">游</span>
+          <span class="brand-text">
+            <span class="brand-name">每天一局</span>
+            <span class="brand-sub">DAILY MINI GAMES</span>
+          </span>
+        </a>
+        <p class="foot-tagline">每天一款经典休闲小游戏，即开即玩。无需登录，也没有广告弹窗。</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4>游戏</h4>
+          <ul>
+            <li><a href="../snake/">贪吃蛇</a></li>
+            <li><a href="../2048/">2048</a></li>
+            <li><a href="../memory/">记忆翻牌</a></li>
+            <li><a href="../breakout/">打砖块</a></li>
+            <li><a href="../minesweeper/">扫雷</a></li>
+            <li><a href="../tetris/">俄罗斯方块</a></li>
+            <li><a href="../tic-tac-toe/">井字棋</a></li>
+            <li><a href="../#games">全部游戏</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>关于</h4>
+          <ul>
+            <li><a href="https://yuchengyi520.github.io/" rel="me">作者主页</a></li>
+            <li><a href="https://github.com/yuchengyi520/mini-games" rel="noopener">GitHub 仓库</a></li>
+            <li><a href="../sitemap.xml">站点地图</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="wrap foot-bottom">
+      <span>© 2026 每天一局 · DAILY MINI GAMES</span>
+      <span>每日一款 · 浏览器本地运行</span>
+    </div>
+  </footer>
+
+  <script src="tic-tac-toe.js"></script>
+</body>
+</html>
