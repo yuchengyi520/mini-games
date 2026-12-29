@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>俄罗斯方块在线玩 · 经典 HTML5 俄罗斯方块小游戏 | 每天一局</title>
+  <meta name="description" content="免费在线玩经典俄罗斯方块小游戏：移动、旋转不断下落的七种方块，填满整行即可消除得分，等级越高下落越快。支持键盘方向键、WASD、触屏按钮与手势操作，自动记录最高分，手机电脑打开即玩。" />
+  <meta name="keywords" content="俄罗斯方块,俄罗斯方块在线玩,俄罗斯方块小游戏,方块游戏,经典小游戏,益智小游戏,HTML5小游戏,手机俄罗斯方块" />
+  <meta name="theme-color" content="#13201b" />
+  <link rel="canonical" href="https://yuchengyi520.github.io/mini-games/tetris/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="每天一局" />
+  <meta property="og:title" content="俄罗斯方块在线玩 · 每天一局" />
+  <meta property="og:description" content="经典俄罗斯方块小游戏：移动、旋转下落的七种方块，填满整行即可消除得分，等级越高下落越快，支持键盘与触屏操作。" />
+  <meta property="og:url" content="https://yuchengyi520.github.io/mini-games/tetris/" />
+  <meta property="og:image" content="https://yuchengyi520.github.io/mini-games/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="俄罗斯方块在线玩 · 每天一局" />
+  <meta name="twitter:description" content="经典俄罗斯方块小游戏：移动、旋转下落的七种方块，填满整行即可消除得分，即开即玩。" />
+  <meta name="twitter:image" content="https://yuchengyi520.github.io/mini-games/og-cover.png" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../site.css" />
+  <link rel="stylesheet" href="../assets/game-shell.css" />
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "俄罗斯方块",
+    "url": "https://yuchengyi520.github.io/mini-games/tetris/",
+    "description": "经典 HTML5 俄罗斯方块小游戏：移动、旋转不断下落的七种方块，填满整行即可消除得分，等级越高下落越快，支持键盘、触屏按钮与滑动手势。",
+    "genre": ["益智", "街机", "休闲"],
+    "gamePlatform": ["Web Browser"],
+    "operatingSystem": "Any",
+    "applicationCategory": "Game",
+    "isAccessibleForFree": true,
+    "inLanguage": "zh-CN",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "每天一局",
+      "url": "https://yuchengyi520.github.io/mini-games/"
+    }
+  }
+  </script>
+  <style>
+    /* 俄罗斯方块页面专属 */
+    .tetris-inner {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .playfield {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .board-wrap {
+      position: relative;
+      flex: 0 1 300px;
+      min-width: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #12201a;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+
+    #board {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 2;
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    .side {
+      flex: 0 0 108px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .side-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 10px 11px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--bg);
+    }
+
+    .side-label {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    #next {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      background: #12201a;
+    }
+
+    .side-card strong {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pad {
+      display: none;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      max-width: 430px;
+      margin: 14px auto 0;
+    }
+
+    .pad-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 6px;
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.12s var(--ease), background 0.12s var(--ease), border-color 0.12s var(--ease), color 0.12s var(--ease);
+    }
+
+    .pad-btn svg {
+      display: block;
+      width: 22px;
+      height: 22px;
+    }
+
+    .pad-btn:active {
+      transform: scale(0.94);
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .pad-btn.is-primary {
+      background: var(--accent-soft);
+      border-color: rgba(11, 107, 87, 0.42);
+      color: var(--accent);
+    }
+
+    .pad-btn.is-primary:active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    @media (hover: none), (max-width: 720px) {
+      .pad { display: grid; }
+    }
+
+    @media (max-width: 680px) {
+      .playfield { gap: 10px; }
+
+      .side {
+        flex-basis: 96px;
+        gap: 8px;
+      }
+
+      .side-card {
+        padding: 8px 9px 9px;
+      }
+
+      .hud-actions .btn {
+        min-height: 42px;
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .pad { gap: 6px; }
+
+      .pad-btn { min-height: 50px; }
+    }
+
+    @media (max-width: 400px) {
+      .side { flex-basis: 80px; }
+
+      .side-card strong { font-size: 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pad-btn { transition: none; }
+    }
+  </style>
+</head>
+<body class="game-page">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../" aria-label="每天一局 · 返回首页">
+        <span class="brand-seal" aria-hidden="true">游</span>
+        <span class="brand-text">
+          <span class="brand-name">每天一局</span>
+          <span class="brand-sub">DAILY MINI GAMES</span>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="主导航">
+        <a href="../">全部游戏</a>
+        <a href="../snake/" class="nav-hide-m">贪吃蛇</a>
+        <a href="../2048/" class="nav-hide-m">2048</a>
+        <a href="../memory/" class="nav-hide-m">记忆翻牌</a>
+        <a href="../tetris/" aria-current="page">俄罗斯方块</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap game-wrap">
+    <nav class="crumbs" aria-label="面包屑">
+      <a href="../">← 全部游戏</a>
+      <span class="sep">/</span>
+      <span>俄罗斯方块</span>
+    </nav>
+
+    <header class="game-head">
+      <div>
+        <p class="eyebrow">Arcade · 街机</p>
+        <h1>俄罗斯方块</h1>
+        <p class="game-desc">最经典的方块消除游戏：移动、旋转不断下落的七种方块，把整行填满就能消除得分。每消除 10 行升一级，下落越来越快，看看你能堆多高、消多少行。</p>
+      </div>
+      <ul class="meta-chips">
+        <li>方向键 / WASD</li>
+        <li>触屏按钮与手势</li>
+        <li>空格直接落底</li>
+        <li>本地最高分</li>
+      </ul>
+    </header>
+
+    <section class="stage" aria-label="俄罗斯方块游戏区域">
+      <div class="tetris-inner">
+        <div class="hud">
+          <div class="scores">
+            <div class="score">
+              <span class="score-label">得分</span>
+              <strong id="score">0</strong>
+            </div>
+            <div class="score">
+              <span class="score-label">最高分</span>
+              <strong id="best">0</strong>
+            </div>
+            <div class="score">
+              <span class="score-label">等级</span>
+              <strong id="level">1</strong>
+            </div>
+          </div>
+          <div class="hud-actions">
+            <button id="pauseBtn" class="btn btn-ghost btn-sm" type="button" disabled>暂停</button>
+            <button id="restartBtn" class="btn btn-ghost btn-sm" type="button">重开</button>
+          </div>
+        </div>
+
+        <div class="playfield">
+          <div class="board-wrap">
+            <canvas id="board" width="300" height="600" role="img" aria-label="俄罗斯方块游戏棋盘"></canvas>
+            <div class="overlay" id="overlay">
+              <div class="overlay-card">
+                <p class="overlay-kicker" id="ovKicker">准备开始</p>
+                <h2 id="ovTitle">俄罗斯方块</h2>
+                <p id="ovText">移动和旋转下落的方块，填满整行就能消除得分。方块堆到顶部时游戏结束。</p>
+                <div class="overlay-actions">
+                  <button id="startBtn" class="btn btn-accent" type="button">开始游戏</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="side" aria-label="游戏信息">
+            <div class="side-card">
+              <span class="side-label">下一个</span>
+              <canvas id="next" width="120" height="120" role="img" aria-label="下一个方块预览"></canvas>
+            </div>
+            <div class="side-card side-count">
+              <span class="side-label">消行</span>
+              <strong id="lines">0</strong>
+            </div>
+          </aside>
+        </div>
+
+        <div class="pad" aria-label="触屏操作按钮">
+          <button class="pad-btn" type="button" data-act="left" aria-label="向左移动">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5" /><path d="M11 6l-6 6 6 6" /></svg>
+          </button>
+          <button class="pad-btn" type="button" data-act="rotate" aria-label="顺时针旋转">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10" /><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" /></svg>
+          </button>
+          <button class="pad-btn" type="button" data-act="right" aria-label="向右移动">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg>
+          </button>
+          <button class="pad-btn" type="button" data-act="down" aria-label="加速下落">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14" /><path d="M6 13l6 6 6-6" /></svg>
+          </button>
+          <button class="pad-btn is-primary" type="button" data-act="drop" aria-label="直接落底">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11" /><path d="M6 9l6 6 6-6" /><path d="M5 20h14" /></svg>
+          </button>
+        </div>
+
+        <p class="hint">
+          <kbd>←</kbd> <kbd>→</kbd> 移动 · <kbd>↑</kbd> / <kbd>X</kbd> 旋转 · <kbd>↓</kbd> 加速下落 · <kbd>空格</kbd> 直接落底 · <kbd>P</kbd> 暂停 · <kbd>R</kbd> 重开<br />
+          触屏：棋盘上轻点旋转、左右滑动移动、向下滑动落底，也可用下方按钮
+        </p>
+      </div>
+    </section>
+
+    <section class="game-notes">
+      <h2>玩法说明</h2>
+      <div class="notes-grid">
+        <div>
+          <h3>怎么玩</h3>
+          <ul class="notes-list">
+            <li>七种不同形状的方块（I、O、T、S、Z、J、L）从顶部依次落下，移动、旋转到合适位置后让它落下堆叠。</li>
+            <li>填满一整行（或多行）方块就会消除并得分，上方的方块会自动下落补位。</li>
+            <li>每消除 10 行升一级，方块下落速度会逐渐加快；方块堆到顶部、新方块放不下时游戏结束。</li>
+            <li>电脑上用 <kbd>←</kbd> <kbd>→</kbd> 移动、<kbd>↓</kbd> 加速下落、<kbd>↑</kbd> / <kbd>X</kbd> 顺时针旋转、<kbd>Z</kbd> 逆时针旋转、<kbd>空格</kbd> 直接落底。</li>
+            <li>手机上用棋盘下方按钮，或在棋盘上轻点旋转、左右滑动移动、向下滑动落底。</li>
+            <li>最高分只保存在当前浏览器本地，不会上传。</li>
+          </ul>
+        </div>
+        <div>
+          <h3>小贴士</h3>
+          <ul class="notes-list">
+            <li>尽量把方块摆平、少留空洞，空洞越多越难消行。</li>
+            <li>一次消除四行（用长条 I 方块）得分最高，是冲高分的关键。</li>
+            <li>可以在左侧或右侧留出一条竖直通道专门放长条方块，其余区域保持平整。</li>
+            <li>提前看右侧「下一个」方块，想好两块怎么配合，别让方块堆到顶。</li>
+            <li>情况危急时先消行救场，再考虑一次多消拿高分。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="more-games" aria-label="更多游戏">
+      <h2>接着玩</h2>
+      <div class="more-grid">
+        <a class="more-card" href="../minesweeper/">
+          <span class="more-icon" aria-hidden="true">雷</span>
+          <span><strong>扫雷</strong><span>推理标雷，翻开全部安全格</span></span>
+        </a>
+        <a class="more-card" href="../breakout/">
+          <span class="more-icon" aria-hidden="true">砖</span>
+          <span><strong>打砖块</strong><span>移动挡板反弹小球，三关挑战</span></span>
+        </a>
+        <a class="more-card" href="../2048/">
+          <span class="more-icon icon-2048" aria-hidden="true">2048</span>
+          <span><strong>2048</strong><span>滑动合并数字，冲击 2048</span></span>
+        </a>
+      </div>
+      <p class="game-foot-note">每天一局 · 每天上新一款经典小游戏 · <a href="../">返回全部游戏</a></p>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <div class="foot-brand">
+        <a class="brand" href="../" aria-label="每天一局 · 返回首页">
+          <span class="brand-seal" aria-hidden="true">游</span>
+          <span class="brand-text">
+            <span class="brand-name">每天一局</span>
+            <span class="brand-sub">DAILY MINI GAMES</span>
+          </span>
+        </a>
+        <p class="foot-tagline">每天一款经典休闲小游戏，即开即玩。无需登录，也没有广告弹窗。</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4>游戏</h4>
+          <ul>
+            <li><a href="../snake/">贪吃蛇</a></li>
+            <li><a href="../2048/">2048</a></li>
+            <li><a href="../memory/">记忆翻牌</a></li>
+            <li><a href="../breakout/">打砖块</a></li>
+            <li><a href="../minesweeper/">扫雷</a></li>
+            <li><a href="../tetris/">俄罗斯方块</a></li>
+            <li><a href="../#games">全部游戏</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>关于</h4>
+          <ul>
+            <li><a href="https://yuchengyi520.github.io/" rel="me">作者主页</a></li>
+            <li><a href="https://github.com/yuchengyi520/mini-games" rel="noopener">GitHub 仓库</a></li>
+            <li><a href="../sitemap.xml">站点地图</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="wrap foot-bottom">
+      <span>© 2026 每天一局 · DAILY MINI GAMES</span>
+      <span>每日一款 · 浏览器本地运行</span>
+    </div>
+  </footer>
+
+  <script src="tetris.js"></script>
+</body>
+</html>

@@ -4,19 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>每天一局 · 每日上新经典休闲小游戏，即开即玩</title>
-  <meta name="description" content="每天一局是一个每日更新的在线小游戏合集，收录贪吃蛇、2048、记忆翻牌、打砖块、扫雷等经典休闲 HTML5 小游戏。无需登录、无需下载，手机和电脑打开浏览器就能玩，每天上新一款。" />
-  <meta name="keywords" content="小游戏,在线小游戏,HTML5小游戏,贪吃蛇,2048,记忆翻牌,打砖块,扫雷,摸鱼游戏,休闲游戏,每天一局" />
+  <meta name="description" content="每天一局是一个每日更新的在线小游戏合集，收录俄罗斯方块、扫雷、打砖块、贪吃蛇、2048、记忆翻牌等经典休闲 HTML5 小游戏。无需登录、无需下载，手机和电脑打开浏览器就能玩，每天上新一款。" />
+  <meta name="keywords" content="小游戏,在线小游戏,HTML5小游戏,俄罗斯方块,贪吃蛇,2048,记忆翻牌,打砖块,扫雷,摸鱼游戏,休闲游戏,每天一局" />
   <meta name="theme-color" content="#13201b" />
   <link rel="canonical" href="https://yuchengyi520.github.io/mini-games/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="每天一局" />
   <meta property="og:title" content="每天一局 · 每日上新经典休闲小游戏" />
-  <meta property="og:description" content="扫雷、打砖块、贪吃蛇、2048、记忆翻牌等经典休闲小游戏，即开即玩，无需登录，每天上新一款。" />
+  <meta property="og:description" content="俄罗斯方块、扫雷、打砖块、贪吃蛇、2048、记忆翻牌等经典休闲小游戏，即开即玩，无需登录，每天上新一款。" />
   <meta property="og:url" content="https://yuchengyi520.github.io/mini-games/" />
   <meta property="og:image" content="https://yuchengyi520.github.io/mini-games/og-cover.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="每天一局 · 每日上新经典休闲小游戏" />
-  <meta name="twitter:description" content="扫雷、打砖块、贪吃蛇、2048、记忆翻牌等经典休闲小游戏，即开即玩，每天上新一款。" />
+  <meta name="twitter:description" content="俄罗斯方块、扫雷、打砖块、贪吃蛇、2048、记忆翻牌等经典休闲小游戏，即开即玩，每天上新一款。" />
   <meta name="twitter:image" content="https://yuchengyi520.github.io/mini-games/og-cover.png" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="sitemap" type="application/xml" href="sitemap.xml" />
@@ -29,7 +29,7 @@
     "name": "每天一局",
     "alternateName": "Daily Mini Games",
     "url": "https://yuchengyi520.github.io/mini-games/",
-    "description": "每日更新的在线小游戏合集，收录贪吃蛇、2048、记忆翻牌、打砖块、扫雷等经典休闲 HTML5 小游戏，即开即玩。",
+    "description": "每日更新的在线小游戏合集，收录俄罗斯方块、扫雷、打砖块、贪吃蛇、2048、记忆翻牌等经典休闲 HTML5 小游戏，即开即玩。",
     "inLanguage": "zh-CN",
     "publisher": {
       "@type": "Person",
@@ -37,6 +37,15 @@
       "url": "https://yuchengyi520.github.io/"
     },
     "hasPart": [
+      {
+        "@type": "VideoGame",
+        "name": "俄罗斯方块",
+        "url": "https://yuchengyi520.github.io/mini-games/tetris/",
+        "genre": "益智 / 街机",
+        "applicationCategory": "Game",
+        "operatingSystem": "Web Browser",
+        "isAccessibleForFree": true
+      },
       {
         "@type": "VideoGame",
         "name": "扫雷",
@@ -112,7 +121,7 @@
       <div class="hero-copy">
         <p class="eyebrow">Daily Mini Games · 每日更新</p>
         <h1>每天一款，<br /><em>即开即玩</em>的小游戏。</h1>
-        <p class="hero-sub">收录扫雷、打砖块、贪吃蛇、2048、记忆翻牌等经典休闲小游戏。无需登录、无需下载，手机和电脑打开浏览器就能玩；每天上新一款，收藏本站不迷路。</p>
+        <p class="hero-sub">收录俄罗斯方块、扫雷、打砖块、贪吃蛇、2048、记忆翻牌等经典休闲小游戏。无需登录、无需下载，手机和电脑打开浏览器就能玩；每天上新一款，收藏本站不迷路。</p>
         <div class="hero-actions">
           <a class="btn btn-accent" href="#today">看今日上新 <span aria-hidden="true">↓</span></a>
           <a class="btn btn-ghost" href="#games">浏览全部游戏</a>
@@ -173,76 +182,48 @@
       <!-- FEATURED:START -->
       <article class="featured">
         <div class="featured-copy">
-          <p class="featured-badge">今日上新 · <span id="today-date">2026.12.27</span></p>
-          <h3>扫雷</h3>
-          <p class="featured-desc">经典中的经典。9×9 棋盘里藏着 10 颗地雷，根据数字提示推理出每颗雷的位置，把安全格全部翻开就获胜。第一次翻开会保护你点的格子及周围 8 格，支持鼠标、触屏和键盘操作。</p>
+          <p class="featured-badge">今日上新 · <span id="today-date">2026.12.28</span></p>
+          <h3>俄罗斯方块</h3>
+          <p class="featured-desc">经典中的经典。移动、旋转不断下落的七种方块，把整行填满就能消除得分，每消除 10 行升一级、速度越来越快。支持键盘、触屏按钮和滑动手势，自动记录最高分。</p>
           <p class="featured-tags">
-            <span>益智</span><span>逻辑</span><span>经典单机</span><span>本地最佳用时</span>
+            <span>街机</span><span>益智</span><span>经典单机</span><span>本地最高分</span>
           </p>
           <div class="featured-actions">
-            <a class="btn btn-accent" href="minesweeper/">立即开玩 <span aria-hidden="true">→</span></a>
+            <a class="btn btn-accent" href="tetris/">立即开玩 <span aria-hidden="true">→</span></a>
             <a class="btn btn-ghost-light" href="#games">全部游戏</a>
           </div>
         </div>
         <div class="featured-art" aria-hidden="true">
           <svg viewBox="0 0 480 270" role="presentation">
             <defs>
-              <pattern id="gridFeatMs" width="30" height="30" patternUnits="userSpaceOnUse">
+              <pattern id="gridFeatTet" width="30" height="30" patternUnits="userSpaceOnUse">
                 <path d="M30 0H0V30" fill="none" stroke="rgba(255,255,255,.06)" />
               </pattern>
             </defs>
             <rect width="480" height="270" fill="#101a16" />
-            <rect width="480" height="270" fill="url(#gridFeatMs)" />
-            <rect x="55.5" y="31.5" width="45" height="45" rx="10" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.11)" />
-            <rect x="109.5" y="31.5" width="45" height="45" rx="10" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.11)" />
-            <text x="132.0" y="55.0" text-anchor="middle" dominant-baseline="central" font-family="Georgia, 'Songti SC', serif" font-size="24" font-weight="700" fill="#7dd7b9">1</text>
-            <rect x="163" y="31" width="46" height="46" rx="10" fill="#dbe3dc" />
-            <rect x="169" y="36" width="34" height="4" rx="2" fill="rgba(255,255,255,.6)" />
-            <rect x="217" y="31" width="46" height="46" rx="10" fill="#dbe3dc" />
-            <rect x="223" y="36" width="34" height="4" rx="2" fill="rgba(255,255,255,.6)" />
-            <rect x="271" y="31" width="46" height="46" rx="10" fill="#dbe3dc" />
-            <rect x="277" y="36" width="34" height="4" rx="2" fill="rgba(255,255,255,.6)" />
-            <rect x="325.5" y="31.5" width="45" height="45" rx="10" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.11)" />
-            <rect x="55.5" y="85.5" width="45" height="45" rx="10" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.11)" />
-            <text x="78.0" y="109.0" text-anchor="middle" dominant-baseline="central" font-family="Georgia, 'Songti SC', serif" font-size="24" font-weight="700" fill="#7dd7b9">1</text>
-            <rect x="109.5" y="85.5" width="45" height="45" rx="10" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.11)" />
-            <text x="132.0" y="109.0" text-anchor="middle" dominant-baseline="central" font-family="Georgia, 'Songti SC', serif" font-size="24" font-weight="700" fill="#ffb69e">2</text>
-            <rect x="163" y="85" width="46" height="46" rx="10" fill="#dbe3dc" />
-            <rect x="169" y="90" width="34" height="4" rx="2" fill="rgba(255,255,255,.6)" />
-            <rect x="217" y="85" width="46" height="46" rx="10" fill="#dbe3dc" />
-            <rect x="223" y="90" width="34" height="4" rx="2" fill="rgba(255,255,255,.6)" />
-            <rect x="271" y="85" width="46" height="46" rx="10" fill="#dbe3dc" />
-            <rect x="277" y="90" width="34" height="4" rx="2" fill="rgba(255,255,255,.6)" />
-            <rect x="325" y="85" width="46" height="46" rx="10" fill="#f6e2d9" />
-            <g transform="translate(348.0 108.0) scale(1.000) translate(-348.0 -108.0)"><path d="M346.0 96.0 V119.0" fill="none" stroke="#13201b" stroke-width="2.4" stroke-linecap="round" /><path d="M347.0 96.0 L359.0 100.5 L347.0 105.0 Z" fill="#e4603a" /><path d="M340.0 120.0 H356.0" fill="none" stroke="#13201b" stroke-width="2.4" stroke-linecap="round" /></g>
-            <rect x="55" y="139" width="46" height="46" rx="10" fill="#f6e2d9" />
-            <g transform="translate(78.0 162.0) scale(1.000) translate(-78.0 -162.0)"><path d="M76.0 150.0 V173.0" fill="none" stroke="#13201b" stroke-width="2.4" stroke-linecap="round" /><path d="M77.0 150.0 L89.0 154.5 L77.0 159.0 Z" fill="#e4603a" /><path d="M70.0 174.0 H86.0" fill="none" stroke="#13201b" stroke-width="2.4" stroke-linecap="round" /></g>
-            <rect x="109.5" y="139.5" width="45" height="45" rx="10" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.11)" />
-            <text x="132.0" y="163.0" text-anchor="middle" dominant-baseline="central" font-family="Georgia, 'Songti SC', serif" font-size="24" font-weight="700" fill="#7dd7b9">1</text>
-            <rect x="163.5" y="139.5" width="45" height="45" rx="10" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.11)" />
-            <text x="186.0" y="163.0" text-anchor="middle" dominant-baseline="central" font-family="Georgia, 'Songti SC', serif" font-size="24" font-weight="700" fill="#7dd7b9">1</text>
-            <rect x="217" y="139" width="46" height="46" rx="10" fill="#dbe3dc" />
-            <rect x="223" y="144" width="34" height="4" rx="2" fill="rgba(255,255,255,.6)" />
-            <rect x="271.5" y="139.5" width="45" height="45" rx="10" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.11)" />
-            <text x="294.0" y="163.0" text-anchor="middle" dominant-baseline="central" font-family="Georgia, 'Songti SC', serif" font-size="24" font-weight="700" fill="#7dd7b9">1</text>
-            <rect x="325.5" y="139.5" width="45" height="45" rx="10" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.11)" />
-            <text x="348.0" y="163.0" text-anchor="middle" dominant-baseline="central" font-family="Georgia, 'Songti SC', serif" font-size="24" font-weight="700" fill="#ffb69e">2</text>
-            <rect x="379" y="139" width="46" height="46" rx="10" fill="#dbe3dc" />
-            <rect x="385" y="144" width="34" height="4" rx="2" fill="rgba(255,255,255,.6)" />
-            <rect x="55" y="193" width="46" height="46" rx="10" fill="#dbe3dc" />
-            <rect x="61" y="198" width="34" height="4" rx="2" fill="rgba(255,255,255,.6)" />
-            <rect x="109" y="193" width="46" height="46" rx="10" fill="#dbe3dc" />
-            <rect x="115" y="198" width="34" height="4" rx="2" fill="rgba(255,255,255,.6)" />
-            <rect x="163" y="193" width="46" height="46" rx="10" fill="#f6e2d9" />
-            <g transform="translate(186.0 216.0) scale(1.000) translate(-186.0 -216.0)"><path d="M184.0 204.0 V227.0" fill="none" stroke="#13201b" stroke-width="2.4" stroke-linecap="round" /><path d="M185.0 204.0 L197.0 208.5 L185.0 213.0 Z" fill="#e4603a" /><path d="M178.0 228.0 H194.0" fill="none" stroke="#13201b" stroke-width="2.4" stroke-linecap="round" /></g>
-            <rect x="217.5" y="193.5" width="45" height="45" rx="10" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.11)" />
-            <text x="240.0" y="217.0" text-anchor="middle" dominant-baseline="central" font-family="Georgia, 'Songti SC', serif" font-size="24" font-weight="700" fill="#7dd7b9">1</text>
-            <rect x="271.5" y="193.5" width="45" height="45" rx="10" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.11)" />
-            <text x="294.0" y="217.0" text-anchor="middle" dominant-baseline="central" font-family="Georgia, 'Songti SC', serif" font-size="24" font-weight="700" fill="#7dd7b9">1</text>
-            <rect x="325" y="193" width="46" height="46" rx="10" fill="#e4603a" />
-            <g transform="translate(348.0 216.0) scale(1.000) translate(-348.0 -216.0)"><circle cx="348.0" cy="216.0" r="6.2" fill="#ffffff" /><path d="M353.6 216.0 L357.6 216.0" stroke="#ffffff" stroke-width="3" stroke-linecap="round" /><path d="M351.9 219.9 L354.8 222.8" stroke="#ffffff" stroke-width="3" stroke-linecap="round" /><path d="M348.0 221.6 L348.0 225.6" stroke="#ffffff" stroke-width="3" stroke-linecap="round" /><path d="M344.1 219.9 L341.2 222.8" stroke="#ffffff" stroke-width="3" stroke-linecap="round" /><path d="M342.4 216.0 L338.4 216.0" stroke="#ffffff" stroke-width="3" stroke-linecap="round" /><path d="M344.1 212.1 L341.2 209.2" stroke="#ffffff" stroke-width="3" stroke-linecap="round" /><path d="M348.0 210.4 L348.0 206.4" stroke="#ffffff" stroke-width="3" stroke-linecap="round" /><path d="M351.9 212.1 L354.8 209.2" stroke="#ffffff" stroke-width="3" stroke-linecap="round" /></g>
-            <rect x="379" y="193" width="46" height="46" rx="10" fill="#dbe3dc" />
-            <rect x="385" y="198" width="34" height="4" rx="2" fill="rgba(255,255,255,.6)" />
+            <rect width="480" height="270" fill="url(#gridFeatTet)" />
+            <rect x="129" y="212" width="26" height="26" rx="6" fill="#2f8c74" />
+            <rect x="157" y="212" width="26" height="26" rx="6" fill="#7dd7b9" />
+            <rect x="185" y="212" width="26" height="26" rx="6" fill="#2f8c74" />
+            <rect x="213" y="212" width="26" height="26" rx="6" fill="#7dd7b9" />
+            <rect x="241" y="212" width="26" height="26" rx="6" fill="#f0b27a" />
+            <rect x="269" y="212" width="26" height="26" rx="6" fill="#f0b27a" />
+            <rect x="297" y="212" width="26" height="26" rx="6" fill="#7dd7b9" />
+            <rect x="325" y="212" width="26" height="26" rx="6" fill="#2f8c74" />
+            <rect x="129" y="184" width="26" height="26" rx="6" fill="#7dd7b9" />
+            <rect x="157" y="184" width="26" height="26" rx="6" fill="#2f8c74" />
+            <rect x="185" y="184" width="26" height="26" rx="6" fill="#7dd7b9" />
+            <rect x="269" y="184" width="26" height="26" rx="6" fill="#f0b27a" />
+            <rect x="297" y="184" width="26" height="26" rx="6" fill="#2f8c74" />
+            <rect x="325" y="184" width="26" height="26" rx="6" fill="#7dd7b9" />
+            <rect x="129" y="156" width="26" height="26" rx="6" fill="#2f8c74" />
+            <rect x="157" y="156" width="26" height="26" rx="6" fill="#7dd7b9" />
+            <rect x="297" y="156" width="26" height="26" rx="6" fill="#7dd7b9" />
+            <rect x="325" y="156" width="26" height="26" rx="6" fill="#2f8c74" />
+            <rect x="241" y="72" width="26" height="26" rx="6" fill="#e4603a" />
+            <rect x="213" y="100" width="26" height="26" rx="6" fill="#e4603a" />
+            <rect x="241" y="100" width="26" height="26" rx="6" fill="#e4603a" />
+            <rect x="269" y="100" width="26" height="26" rx="6" fill="#e4603a" />
           </svg>
         </div>
       </article>
@@ -258,9 +239,54 @@
 
       <!-- GAMES:START -->
       <div class="games-grid">
-        <a class="game-card" href="minesweeper/">
+        <a class="game-card" href="tetris/">
           <div class="card-thumb">
             <span class="card-badge is-new">今日上新</span>
+            <svg viewBox="0 0 320 180" role="img" aria-label="俄罗斯方块游戏画面">
+              <defs>
+                <pattern id="gridCardTet" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M20 0H0V20" fill="none" stroke="rgba(255,255,255,.06)" />
+                </pattern>
+              </defs>
+              <rect width="320" height="180" fill="#13201b" />
+              <rect width="320" height="180" fill="url(#gridCardTet)" />
+            <rect x="61" y="146" width="18" height="18" rx="4" fill="#2f8c74" />
+            <rect x="81" y="146" width="18" height="18" rx="4" fill="#7dd7b9" />
+            <rect x="101" y="146" width="18" height="18" rx="4" fill="#2f8c74" />
+            <rect x="121" y="146" width="18" height="18" rx="4" fill="#7dd7b9" />
+            <rect x="141" y="146" width="18" height="18" rx="4" fill="#f0b27a" />
+            <rect x="161" y="146" width="18" height="18" rx="4" fill="#f0b27a" />
+            <rect x="181" y="146" width="18" height="18" rx="4" fill="#7dd7b9" />
+            <rect x="201" y="146" width="18" height="18" rx="4" fill="#2f8c74" />
+            <rect x="221" y="146" width="18" height="18" rx="4" fill="#7dd7b9" />
+            <rect x="241" y="146" width="18" height="18" rx="4" fill="#2f8c74" />
+            <rect x="61" y="126" width="18" height="18" rx="4" fill="#7dd7b9" />
+            <rect x="81" y="126" width="18" height="18" rx="4" fill="#2f8c74" />
+            <rect x="101" y="126" width="18" height="18" rx="4" fill="#7dd7b9" />
+            <rect x="201" y="126" width="18" height="18" rx="4" fill="#f0b27a" />
+            <rect x="221" y="126" width="18" height="18" rx="4" fill="#2f8c74" />
+            <rect x="241" y="126" width="18" height="18" rx="4" fill="#7dd7b9" />
+            <rect x="61" y="106" width="18" height="18" rx="4" fill="#2f8c74" />
+            <rect x="81" y="106" width="18" height="18" rx="4" fill="#7dd7b9" />
+            <rect x="221" y="106" width="18" height="18" rx="4" fill="#7dd7b9" />
+            <rect x="241" y="106" width="18" height="18" rx="4" fill="#2f8c74" />
+            <rect x="141" y="38" width="18" height="18" rx="4" fill="#e4603a" />
+            <rect x="121" y="58" width="18" height="18" rx="4" fill="#e4603a" />
+            <rect x="141" y="58" width="18" height="18" rx="4" fill="#e4603a" />
+            <rect x="161" y="58" width="18" height="18" rx="4" fill="#e4603a" />
+            </svg>
+          </div>
+          <div class="card-body">
+            <p class="card-cat">Arcade · 街机</p>
+            <h3>俄罗斯方块</h3>
+            <p>移动、旋转下落的方块，填满整行消除得分，越消越快。</p>
+            <span class="card-go"><span>开始游戏</span><span>PLAY →</span></span>
+          </div>
+        </a>
+
+        <a class="game-card" href="minesweeper/">
+          <div class="card-thumb">
+            <span class="card-badge">益智</span>
             <svg viewBox="0 0 320 180" role="img" aria-label="扫雷游戏画面">
               <defs>
                 <pattern id="gridCardMs" width="20" height="20" patternUnits="userSpaceOnUse">
@@ -436,7 +462,7 @@
       <div class="coming-card" style="margin-top: 20px">
         <span class="plus" aria-hidden="true">+</span>
         <strong>更多经典正在路上</strong>
-        <span>俄罗斯方块、井字棋、打地鼠……每天上新一款，明天再来看看。</span>
+        <span>井字棋、打地鼠、五子棋……每天上新一款，明天再来看看。</span>
       </div>
     </section>
 
@@ -477,7 +503,7 @@
         <h2 id="about-title">关于每天一局</h2>
         <span class="sec-tag">ABOUT</span>
       </header>
-      <p class="about-text">「每天一局」是一个<strong>每日更新</strong>的在线小游戏合集，主打经典、休闲、即开即玩的 HTML5 小游戏。目前收录了扫雷、打砖块、贪吃蛇、2048、记忆翻牌等耐玩作品，后续会持续加入俄罗斯方块、井字棋、打地鼠等经典玩法。</p>
+      <p class="about-text">「每天一局」是一个<strong>每日更新</strong>的在线小游戏合集，主打经典、休闲、即开即玩的 HTML5 小游戏。目前收录了俄罗斯方块、扫雷、打砖块、贪吃蛇、2048、记忆翻牌等耐玩作品，后续会持续加入井字棋、打地鼠、五子棋等经典玩法。</p>
       <p class="about-text">所有游戏都在浏览器本地运行，不需要注册账号，也不会把游戏进度上传到服务器——最高分等记录只保存在你自己的浏览器里。建议收藏本站地址，每天来看一眼新游戏。</p>
       <p class="about-text">本站由 <a href="https://yuchengyi520.github.io/" style="color: var(--accent); border-bottom: 1px solid currentColor">俞成一</a> 维护，源码托管在 <a href="https://github.com/yuchengyi520/mini-games" style="color: var(--accent); border-bottom: 1px solid currentColor">GitHub</a>。</p>
     </section>
@@ -504,6 +530,7 @@
             <li><a href="memory/">记忆翻牌</a></li>
             <li><a href="breakout/">打砖块</a></li>
             <li><a href="minesweeper/">扫雷</a></li>
+            <li><a href="tetris/">俄罗斯方块</a></li>
             <li><a href="#games">全部游戏</a></li>
           </ul>
         </div>

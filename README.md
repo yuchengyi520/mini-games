@@ -13,6 +13,7 @@
 | 记忆翻牌 | [memory/](https://yuchengyi520.github.io/mini-games/memory/) | 记忆 · 休闲 | 2026-12-26 |
 | 打砖块 | [breakout/](https://yuchengyi520.github.io/mini-games/breakout/) | 街机 · 反应 | 2026-12-26 |
 | 扫雷 | [minesweeper/](https://yuchengyi520.github.io/mini-games/minesweeper/) | 益智 · 逻辑 | 2026-12-27 |
+| 俄罗斯方块 | [tetris/](https://yuchengyi520.github.io/mini-games/tetris/) | 益智 · 街机 | 2026-12-28 |
 
 ## 目录结构
 
@@ -27,6 +28,7 @@ mini-games/
 ├── memory/               # 记忆翻牌
 ├── breakout/             # 打砖块
 ├── minesweeper/          # 扫雷
+├── tetris/               # 俄罗斯方块
 ├── sitemap.xml           # 站点地图
 ├── robots.txt            # 爬虫规则
 ├── favicon.svg           # 站点图标
